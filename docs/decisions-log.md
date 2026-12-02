@@ -52,3 +52,4 @@ Newest first. Add a line every time the design changes.
 | 2026-11-14 | 4 bedrooms: Bedroom 1 (1st floor, parents), master (2nd, SW), Bedroom 2 (son, 2nd, NW), Bedroom 3 (2nd, road-facing) | Owner chose 4 bedrooms, with the duplex on the 1st and 2nd floors |
 | 2026-11-14 | Ground floor = shops + godown + toilet (owner's drawing); 1st floor front = shops | Owner's drawings and answers |
 | 2026-11-14 | Courtyard-centred plan with a SW back court; no reliance on side windows | Neighbours on both long sides; light and air from above and behind |
+- 2 Dec 2026: The site now always loads the newest design files, so phones and browsers no longer show an old saved copy after an update.
