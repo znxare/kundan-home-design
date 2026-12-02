@@ -135,21 +135,8 @@ const tree=(g,x,z,b,h,r)=>{const m=new T.Mesh(new T.CylinderGeometry(0.25,0.4,h,
 box(G[1],-0.2,0.2,10.5,17.5,0,24.5,C.jaali,0.8);
 box(G[1],0,2.5,10.5,31,-0.2,0.2,C.wall);box(G[1],0,2.5,10.5,31,24.3,24.7,C.wall);
 box(G[1],1.95,2.25,11,18.5,1,11,C.jaali,0.7);box(G[1],1.95,2.25,11,18.5,17.5,24,C.jaali,0.7);
-box(G[1],20.5,25.5,10,10.08,12,14,C.glass,0.7);
-// Courtyard centre: rangoli medallion inlaid in the stone floor, tulsi plant + diya niche on the vrindavan, herbs in the planter
-{const rt=tex((g,n)=>{const c=n/2;g.fillStyle='#cdbb9c';g.fillRect(0,0,n,n);
-const ring=(r,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.arc(c,c,r,0,7);g.stroke();};
-g.fillStyle='#e9e2d2';g.beginPath();g.arc(c,c,c*0.97,0,7);g.fill();ring(c*0.96,'#3c3a37',8);ring(c*0.86,'#b5603a',5);
-for(let i=0;i<48;i++){const a=i/48*Math.PI*2;g.fillStyle=i%2?'#c9a24a':'#3c3a37';g.beginPath();g.arc(c+Math.cos(a)*c*0.91,c+Math.sin(a)*c*0.91,c*0.022,0,7);g.fill();}
-const petals=(k,r0,r1,w,col,off)=>{for(let i=0;i<k;i++){const a=(i+(off||0))/k*Math.PI*2;g.save();g.translate(c,c);g.rotate(a);g.fillStyle=col;g.beginPath();g.moveTo(r0,0);g.quadraticCurveTo((r0+r1)/2,-w,r1,0);g.quadraticCurveTo((r0+r1)/2,w,r0,0);g.fill();g.restore();}};
-petals(16,c*0.42,c*0.82,c*0.13,'#b5603a',0.5);petals(16,c*0.4,c*0.74,c*0.09,'#f4ecdc');petals(8,c*0.2,c*0.5,c*0.12,'#c9a24a',0.5);petals(8,c*0.18,c*0.44,c*0.07,'#3c3a37');
-g.fillStyle='#e9e2d2';g.beginPath();g.arc(c,c,c*0.2,0,7);g.fill();ring(c*0.2,'#3c3a37',5);},1024);rt.wrapS=rt.wrapT=T.ClampToEdgeWrapping;
-const rg=new T.Mesh(new T.CircleGeometry(2.2,72),new T.MeshStandardMaterial({map:rt,roughness:0.55,envMapIntensity:0.6}));rg.rotation.x=-Math.PI/2;rg.position.set(21.25,10.53,14.25);rg.receiveShadow=true;G[1].add(rg);
-box(G[1],23.5,24.9,10.5,10.7,15.2,16.6,C.stair);box(G[1],23.55,24.85,12.9,13.1,15.25,16.55,C.stair);
-const lit=new T.MeshStandardMaterial({color:0xffd9a0,emissive:0xff9a3c,emissiveIntensity:0.9});const dn=new T.Mesh(new T.BoxGeometry(0.06,0.5,0.45),lit);dn.position.set(24.2,11.4,15.27);dn.rotation.y=Math.PI/2;G[1].add(dn);
-[[0,0,0,0.26],[0.16,0.14,0.08,0.18],[-0.15,0.12,-0.08,0.17],[0,0.3,0,0.14]].forEach(q=>{const s=new T.Mesh(new T.SphereGeometry(q[3],12,10),M(C.leaf));s.position.set(24.2+q[0],13.25+q[1],15.9+q[2]);s.castShadow=true;G[1].add(s);});
-for(let x=18.6;x<24.4;x+=0.9){const s=new T.Mesh(new T.SphereGeometry(0.42+0.12*Math.sin(x*3),10,8),M(C.leaf));s.position.set(x,12.0,17.35);s.scale.y=1.3;s.castShadow=true;G[1].add(s);}
-label(LB[1],'Rangoli stone inlay',21.25,12.2,12.3,0.6);}
+
+
 // ---------- Tropical planting kit: leaf textures with cut-out shapes, palms, monstera, heliconia, trailing vines ----------
 const leafMat=draw=>{const t=tex((g,n)=>draw(g,n),256);t.wrapS=t.wrapT=T.ClampToEdgeWrapping;return new T.MeshStandardMaterial({map:t,alphaTest:0.45,side:T.DoubleSide,roughness:0.65,envMapIntensity:0.5});};
 const frondMat=leafMat((g,n)=>{const c=n/2;g.strokeStyle='#6b7f35';g.lineWidth=4;g.beginPath();g.moveTo(c,n);g.lineTo(c,2);g.stroke();
@@ -176,19 +163,16 @@ function monstera(g,x,z,y0){pcyl(g,0.45,0.36,1.2,x,y0+0.6,z,M(0xd8d4cc));pcyl(g,
  for(let k=0;k<9;k++){const yaw=k/9*Math.PI*2+rnd()*0.4,h=0.9+rnd()*1.5,r=0.3+rnd()*0.35,lx=x+Math.sin(yaw)*r,lz=z+Math.cos(yaw)*r;
   pcyl(g,0.025,0.03,h,(x+lx)/2,y0+1.2+h/2,(z+lz)/2,M(0x5f7d3a));leaf(g,monMat,lx,y0+1.2+h,lz,1.25,1.35,yaw,1.05+rnd()*0.35);}}
 function heliconia(g,x,z,y0){for(let k=0;k<7;k++){const yaw=rnd()*Math.PI*2;leaf(g,longMat,x+Math.sin(yaw)*0.15,y0,z+Math.cos(yaw)*0.15,0.62,2.2+rnd()*0.9,yaw,0.15+rnd()*0.5);}}
-// ---------- Tropical courtyard: green ground cover with stepping stones, heliconia at the herb planter, vines from the 2nd floor ----------
+// ---------- Central hall: short trailing plants from planters around the 2nd-floor opening (the only greenery left) ----------
 {const gy=BASE[1];
-box(G[1],16.55,25.95,gy,gy+0.015,10.55,17.95,0x4a6b35);
-[[17.3,14.3],[18.5,14.4],[23.3,11.9],[24.4,11.15],[16.9,12.6]].forEach(([x,z])=>{const p=box(G[1],x-0.72,x+0.72,gy,gy+0.05,z-0.5,z+0.5,0xd6d0c4);p.rotation.y=(rnd()-0.5)*0.4;});
-heliconia(G[1],18.7,17.35,gy+1.2);heliconia(G[1],24.1,17.35,gy+1.2);
-// trailing pothos / money plant from planter boxes hung inside the 2nd-floor opening, cascading down into the courtyard
+// trailing pothos / money plant from planter boxes hung inside the 2nd-floor opening, cascading down into the central hall
 const top=BASE[2]-0.9;[[16.55,25.95,10.55,11.1],[16.55,25.95,17.35,17.95],[16.55,17.1,11.1,17.35],[25.4,25.95,11.1,17.35]].forEach(b=>box(G[2],b[0],b[1],top,top+0.75,b[2],b[3],0x8a8e90));
 const pts=[];const run=(x0,x1,z0,z1)=>{const L=Math.hypot(x1-x0,z1-z0),k=Math.round(L/0.45);for(let i=0;i<=k;i++){const t=i/k;pts.push([x0+(x1-x0)*t,z0+(z1-z0)*t]);}};
 run(16.8,25.7,10.85,10.85);run(16.8,25.7,17.65,17.65);run(16.85,16.85,11.3,17.2);run(25.7,25.7,11.3,17.2);
-const mats4=[];pts.forEach(([x,z])=>{let len=2.2+rnd()*3.8;if(x>24.6&&z>14.8)len=Math.min(len,4.2);const n=Math.round(len/0.28);
+const mats4=[];pts.forEach(([x,z])=>{let len=1.2+rnd()*1.8;const n=Math.round(len/0.28);
  for(let j=0;j<n;j++){const d=new T.Object3D();d.position.set(x+(rnd()-0.5)*0.25,top+0.6-j*0.28,z+(rnd()-0.5)*0.25);d.rotation.order='YXZ';d.rotation.y=rnd()*Math.PI*2;d.rotation.x=0.9+rnd()*0.7;const sc=0.75+rnd()*0.5;d.scale.set(sc,sc,sc);d.updateMatrix();mats4.push(d.matrix.clone());}});
 if(T.InstancedMesh&&mats4.length){const vg=new T.PlaneGeometry(0.42,0.46);vg.translate(0,0.23,0);const im=new T.InstancedMesh(vg,vineMat,mats4.length);mats4.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=true;im.instanceMatrix.needsUpdate=true;G[2].add(im);}
-label(LB[1],'Ground cover + stepping stones',20.5,gy+2.2,16.2,0.6);}
+}
 
 [4,9,19].forEach(z=>{box(G[1],0.6,1.9,10.5,11.6,z-0.65,z+0.65,0x9a958c);const s=new T.Mesh(new T.SphereGeometry(0.6,12,10),M(C.leaf));s.position.set(1.25,12.0,z);s.castShadow=true;G[1].add(s);});
 box(G[1],59.8,60.2,10.5,14,21.2,24.5,C.wall);
@@ -407,17 +391,7 @@ const DL=new T.MeshStandardMaterial({color:0xfffaf0,emissive:0xfff1d6,emissiveIn
  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=r[2]+w*(i+0.5)/nx,z=r[4]+d*(j+0.5)/nz;
   const m=new T.Mesh(new T.CylinderGeometry(0.22,0.22,0.03,20),DL);m.position.set(x,BASE[l]+9.955,z);TD[l].add(m);}}));
 }
-// Living room -> courtyard sliding glass door (opening x23-25.8 on the z10.5 glass wall). The panel runs on a track on the
-// courtyard side and is shown slid open in front of the fixed glass; glass fanlight above the 7.2 ft frame.
-{const b=BASE[1],z=10.5,x0=23,x1=25.8,h=7.2,fr=0x3a3d40,dz=0.18;
-box(TD[1],x0,x1,b+h,b+h+0.15,z-0.14,z+0.14,fr);box(TD[1],x0-0.06,x0+0.06,b,b+h,z-0.14,z+0.14,fr);box(TD[1],x1-0.06,x1+0.06,b,b+h,z-0.14,z+0.14,fr);
-box(TD[1],x0,x1,b+h+0.15,b+10,z-0.03,z+0.03,C.glass,0.32);
-box(TD[1],20.1,x1,b,b+0.06,z+dz-0.08,z+dz+0.08,fr);box(TD[1],20.1,x1,b+h-0.06,b+h,z+dz-0.08,z+dz+0.08,fr);
-const px=20.2,w=x1-x0+0.1;box(TD[1],px,px+w,b+0.06,b+h-0.06,z+dz-0.03,z+dz+0.03,C.glass,0.32);
-[[px,px+0.12],[px+w-0.12,px+w]].forEach(q=>box(TD[1],q[0],q[1],b+0.06,b+h-0.06,z+dz-0.05,z+dz+0.05,fr));
-box(TD[1],px,px+w,b+0.06,b+0.25,z+dz-0.05,z+dz+0.05,fr);box(TD[1],px,px+w,b+h-0.25,b+h-0.06,z+dz-0.05,z+dz+0.05,fr);
-box(TD[1],px+w-0.3,px+w-0.25,b+3,b+4.4,z+dz+0.05,z+dz+0.1,0xb8bcc0);
-label(LB[1],'Sliding glass door (open)',24.4,b+8.4,11.2,0.6);}
+
 (typeof SHAFTS!=='undefined'?SHAFTS:[]).forEach(sh=>{[0,1,2].forEach(l=>{box(G[l],sh[1]+0.05,sh[2]-0.05,BASE[l]-0.5,BASE[l]+10,sh[3]+0.05,sh[4]-0.05,0x9a958c);});box(gT,sh[1]+0.05,sh[2]-0.05,31.5,34,sh[3]+0.05,sh[4]-0.05,0x9a958c);label(LB[1],sh[0],(sh[1]+sh[2])/2,BASE[1]+11.5,(sh[3]+sh[4])/2,0.6);label(LB[2],sh[0],(sh[1]+sh[2])/2,BASE[2]+11.5,(sh[3]+sh[4])/2,0.6);});
 box(G[0],36,58,0,7,0.4,2,0xd9d4c8);box(G[1],36,58,10.5,17.5,0.4,2,0xd9d4c8);
 box(G[0],3,20,0,5,1,6,0x9a8a70);box(G[0],3,15,0,4,10,15,0x9a8a70);
@@ -446,12 +420,12 @@ P(b+7,b+8.5,0.25,0xdfe8ea,0.85);for(let k=1;k<5;k++)P(b+7+k*0.3-0.02,b+7+k*0.3+0
 for(let i=0;i<3;i++){const gr=new T.Group();gr.position.set(18.5+i*4.5,TY+1.4,4.5);gr.rotation.y=-Math.PI/4;const p=new T.Mesh(new T.BoxGeometry(4,0.12,3),M(0x22344e));p.rotation.x=0.4;p.castShadow=true;gr.add(p);gT.add(gr);}
 box(gT,3.5,12.5,TY,TY+1.2,1,2.4,0x9a958c);box(gT,3.5,12.5,TY+1.2,TY+1.8,1,2.4,C.leaf);
 box(gT,4.5,12.5,TY,TY+1.2,22.1,23.5,0x9a958c);box(gT,4.5,12.5,TY+1.2,TY+1.8,22.1,23.5,C.leaf);
-label(labT,'Courtyard cap',21.25,TY+6.5,14.25);label(labT,'Stair skylight',38,TY+10,15.5);label(labT,'Water tank (SW)',6,TY+13,12);label(labT,'Solar water heater',10,TY+4,6);label(labT,'Solar panels',23,TY+5,4.5);label(labT,'Terrace garden',9.5,TY+4,12);label(labT,'Open sit-out',52,25,18);label(labT,'Shops + godown',50,5,5);
+label(labT,'Glass skylight over the central hall (vented)',21.25,TY+6.5,14.25);label(labT,'Stair skylight',38,TY+10,15.5);label(labT,'Water tank (SW)',6,TY+13,12);label(labT,'Solar water heater',10,TY+4,6);label(labT,'Solar panels',23,TY+5,4.5);label(labT,'Terrace garden',9.5,TY+4,12);label(labT,'Open sit-out',52,25,18);label(labT,'Shops + godown',50,5,5);
 
 box(gN,0,60,-0.5,34,-14,-0.35,0xb5b3ac,0.28);box(gN,0,60,-0.5,34,24.85,38,0xb5b3ac,0.28);
-label(labT,'Steel grille over courtyard',21.25,TY+9,10);label(gC,'Road side · NE',68,2,12);label(gC,'Back · SW',-8,2,12);label(gC,'NW neighbour',30,2,-4);label(gC,'SE neighbour',30,2,29);
+label(labT,'Steel grille under the skylight',21.25,TY+9,10);label(gC,'Road side · NE',68,2,12);label(gC,'Back · SW',-8,2,12);label(gC,'NW neighbour',30,2,-4);label(gC,'SE neighbour',30,2,29);
 
-// Breeze from the back (SW) through the bedrooms' back windows and open doors, into the courtyard, up and out of the cap louvres
+// Breeze from the back (SW) through the bedrooms' back windows and open doors, into the central hall, up the open well and out of the skylight vents
 const paths=[[[-8,14,20],[2.5,14,20],[8,14,18.6],[11.5,14,15.2],[14.5,14,15],[18,14.5,14],[21,16,14],[21,TY+1.8,14],[21,TY+1.8,4],[21,TY+9,-2]],
 [[-8,14,6],[2.5,14,6],[10,14,8.5],[14,14,9],[19,14,9.6],[24,14,10],[24.4,15,12.5],[24.4,TY+1.8,13],[24.4,TY+1.8,21],[24.4,TY+9,27]],
 [[-8,25,6],[2.5,25,6],[9,25,9],[10,25,12.5],[12.5,25,13.2],[15,25,13.5],[19,26,14],[23,TY+1.8,14],[23,TY+1.8,4],[23,TY+9,-2]]];
@@ -519,8 +493,8 @@ document.getElementById('hrv').textContent=fmt(hour);
 const dir=D[Math.round(az/(Math.PI/8))%16];
 document.getElementById('sunr').textContent=alt>0?'Sun in the '+dir+', '+Math.round(alt*180/Math.PI)+'° above the horizon':'The sun is below the horizon';
 let h;
-if(hour<10)h=season===2?'Winter mornings: the sun rises in the south-east, behind the neighbour, so light reaches you mainly from above, through the courtyard cap and the skylights.':'Early sun lands on the road-facing deck, Bedroom 4 and the open sit-out, and comes through the hall’s glass wall into the family lounge.';
-else if(hour<14.5)h=season===2?'Winter noon: the sun is lower and from the south, so it lights the upper walls of the courtyard, which bounce light down. Keep those walls white.':'High sun drops straight down the courtyard onto the first-floor living and dining, and the glass blocks pass some to the godown below.';
+if(hour<10)h=season===2?'Winter mornings: the sun rises in the south-east, behind the neighbour, so light reaches you mainly from above, through the glass skylight over the central hall and the other skylights.':'Early sun lands on the road-facing deck, Bedroom 4 and the open sit-out, and comes through the hall’s glass wall into the family lounge.';
+else if(hour<14.5)h=season===2?'Winter noon: the sun is lower and from the south, so it lights the upper walls of the open well under the skylight, which bounce light down. Keep those walls white.':'High sun drops straight down through the glass skylight into the central hall and the living room, and the glass blocks pass some to the godown below.';
 else h='Low western sun hits the back court. The terracotta jaali filters it into patterned light instead of heat.';
 if(raining){h=rainHint;document.getElementById('sunr').textContent='Overcast: monsoon rain, wind from the south-west';}
 document.getElementById('hint').textContent=h;
@@ -624,7 +598,7 @@ const RN=3000,RLEN=1.3,RV=34,RW=0.3; // drops, streak length ft, fall speed ft/s
 const inQ=(x,z,r)=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3];
 // Where a drop stops: [x0,x1,z0,z1,height]. First match wins.
 const rainStops=[
-[15.9,26.6,9.9,18.6,TY+3.25],// courtyard cap keeps the courtyard dry
+[15.9,26.6,9.9,18.6,TY+3.25],// glass skylight keeps the central hall dry
 [34.6,41.4,11.1,19.9,TY+8.5],// stair head
 [0,2.5,0,24.5,BASE[1]],        // back court: through the roof grid onto the 1st-floor court
 [56,60,0,12.25,BASE[2]],     // road deck: through the grille roof
@@ -652,8 +626,8 @@ box(gWet,44.05,59.95,BASE[2]+0.02,BASE[2]+0.07,12.3,24.45,0x6f8aa3,0.45);
 [[2.5,16.5,0,24.5],[16.5,26,0,10.5],[16.5,26,18,24.5],[26,35,0,24.5],[35,41,0,11.5],[35,41,19.5,24.5],[41,44,0,24.5],[44,56,0,12.25]].forEach(r=>box(gWet,r[0]+0.05,r[1]-0.05,TY+0.02,TY+0.07,r[2]+0.05,r[3]-0.05,0x6f8aa3,0.4));
 [[12,-0.45],[40,-0.45],[12,24.95],[40,24.95]].forEach(p=>box(gWet,p[0]-0.2,p[0]+0.2,0,TY+0.3,p[1]-0.2,p[1]+0.2,0x3f6f9a));
 label(gWet,'Rainwater downpipe',40,TY-4,-1.5,0.8);label(gWet,'Back court gets wet: slope + drain',1.25,BASE[1]+3,12,0.8);
-label(gWet,'Courtyard stays dry under the cap',21.25,TY+5,14.25,0.8);
-const rainHint='Monsoon rain, blowing in from the south-west. The courtyard cap keeps the courtyard dry (keep the louvre gap above it narrow, or slanting rain gets in). Rain falls through the steel grids onto the back court, the road deck and the sit-out: give those floors a slight slope, a floor drain and a raised door threshold. The terrace drains through downpipes on the neighbour-wall sides into the rainwater recharge pit.';
+label(gWet,'Central hall stays dry under the glass skylight',21.25,TY+5,14.25,0.8);
+const rainHint='Monsoon rain, blowing in from the south-west. The glass skylight keeps the central hall dry (keep the louvre gap above it narrow, or slanting rain gets in). Rain falls through the steel grids onto the back court, the road deck and the sit-out: give those floors a slight slope, a floor drain and a raised door threshold. The terrace drains through downpipes on the neighbour-wall sides into the rainwater recharge pit.';
 document.getElementById('cRain').addEventListener('change',e=>{raining=e.target.checked;S.fog=raining?new T.Fog(0x9aa3ab,90,320):null;sunUpdate();});
 
 // ---------- Wall editor: tap a wall to delete it or change its height; add new walls ----------
