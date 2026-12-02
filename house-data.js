@@ -15,7 +15,8 @@
 // The home part (everything behind x = 37.25 on the 1st floor, and the whole 2nd floor) is not built yet: that is what is designed here.
 const HX=37.25;                       // built wall between the home and the shops / stair
 const STAIR=[37.25,45.25,12.4,21.2];   // built common stair box [x0,x1,z0,z1]
-const WELL=[20,30,10,17.5];            // double-height light well: open in the 2nd-floor slab, glass skylight on the roof
+const WELL=[20,30,13.5,17.5];          // light-and-air slot, 10 x 4 ft, between the dining table and the kitchen glass: open in the
+                                       // 2nd-floor slab, vented skylight on the roof (owner, 2 Dec 2026: the 10 x 7.5 ft well took too much space)
 
 // Planning grid for the home (one bay pattern on both floors so walls, beams and bathrooms stack):
 // x 2.5 back-court wall | 14.5 bedroom wall | 20 service spine | 30 | 37.25 built wall
@@ -34,7 +35,7 @@ const LV=[
 [['','air',0,2.5,0,24.5],
 ['Master bed','room',2.5,14.5,0,12.25],['Bedroom 3','room',2.5,14.5,12.25,24.5],
 ['Master bath','wet',14.5,20,0,7],['Gallery','room',14.5,20,7,17.5],['Bath 2','wet',14.5,20,17.5,24.5],
-['Lounge','room',20,37.25,0,10],['Void','void',20,30,10,17.5],['Study nook','room',30,37.25,10,17.5],
+['Lounge','room',20,37.25,0,13.5],['Void','void',20,30,13.5,17.5],['Study nook','room',30,37.25,13.5,17.5],
 ['Store','room',20,25,17.5,24.5],['Laundry','wet',25,30,17.5,24.5],['Landing','room',30,37.25,17.5,24.5],
 ['Bath 3','wet',37.25,45.25,0,6.5],['Hall','room',37.25,45.25,6.5,12.4],['Stair','stair',37.25,45.25,12.4,21.2],['Upper lobby','room',37.25,45.25,21.2,24.5],
 ['Bedroom 4','room',45.25,56,0,12.4],['Deck','open',56,60,0,12.4],['Sit-out','open',45.25,60,12.4,24.5]]];
@@ -54,7 +55,7 @@ const gaps=[
 [1,'x',2.5,20,22.6],            // Bedroom 2 -> back court (drying)
 // 2nd floor
 [2,'z',21.2,38,44.8],[2,'x',37.25,21.5,24.3],[2,'x',45.25,21.5,24.2],
-[2,'z',17.5,30,37.25],[2,'z',10,30,37.25],[2,'x',20,7,10],[2,'x',37.25,6.8,9.8],
+[2,'z',17.5,30,37.25],[2,'z',13.5,30,37.25],[2,'x',20,7,13.5],[2,'x',37.25,6.8,9.8],
 [2,'x',14.5,8.8,11.6],[2,'x',14.5,3.6,6.4],[2,'x',14.5,13,15.8],[2,'x',14.5,19.8,22.4],[2,'z',17.5,16.6,19.2],
 [2,'x',30,19,21.6],[2,'x',25,19.5,22.1],
 [2,'z',6.5,39,41.8],[2,'x',45.25,8,11],[2,'x',56,4,7]];
@@ -86,7 +87,7 @@ const ventilators=[];
 // Look-inside viewpoints: [button name, level, eye x, eye z, look-at x, look-at z, look up/down]
 const spots=[['Entrance view',1,36,20.5,22,12,0],['Living',1,35.5,8.5,20,3,0],['Dining hall',1,35,13.5,20,13.5,1.5],['Kitchen',1,32,21,20,21,-0.4],
 ['Lobby',1,21,16.5,15,8,0],['Bedroom 1',1,13.5,10.8,3,3,0],['Bedroom 2',1,13.5,13.8,3,22,0],
-['Master bed',2,13.5,10.8,3,3,0],['Bedroom 3',2,13.5,13.8,3,22,0],['Gallery by the well',2,15.5,8,25,15,-2.5],['Lounge',2,36,8.5,21,4,0],['Study nook',2,36,16.5,24,12,-1.5],
+['Master bed',2,13.5,10.8,3,3,0],['Bedroom 3',2,13.5,13.8,3,22,0],['Gallery by the slot',2,15.5,8,25,15.5,-2.5],['Lounge',2,36,11,21,5,0],
 ['Upper lobby',2,44,23,32,20,0],['Bedroom 4',2,46.5,10.5,60,4,0],['Sit-out',2,46.5,23,60,13,0]];
 
 // ============================================================
@@ -154,12 +155,13 @@ F_(2,'Basin',18.8,19.8,19.8,21,2.6,0.5,'white');F_(2,'WC',16.4,17.8,23,24.3,0,1.
 // Bedroom 3 (son, 12 x 12.25 ft): queen bed, study desk at the window, sliding wardrobe
 bedSE(2,6,11.5,17.5,24,'Bed (queen)');F_(2,'Bedside table',4.7,5.8,22.8,24.2,0,1.8,'wood');F_(2,'Bedside table',11.7,12.4,22.8,24.2,0,1.8,'wood');
 F_(2,'Desk',2.8,4.4,12.8,16.2,0,2.5,'wood',1);F_(2,'Desk chair',4.6,5.8,13.9,15.1,0,2.8,'fabric');F_(2,'Sliding wardrobe',6.5,12,12.45,14.4,0,7,'wood',1);
-// Family lounge (17.25 x 10 ft, over the living room): TV, sofa, bookshelves, easy chair under the skylight
+// Family lounge (17.25 x 13.5 ft, over the living room and part of the old well): TV, sofa, bookshelves, reading corner by the slot
 F_(2,'TV unit',24,30,0.25,1.7,0,1.5,'wood');F_(2,'TV',24.5,29.5,0.25,0.4,2.6,3.2,'black',1);
 F_(2,'Sofa',23.5,30,6.8,9.7,0,1.5,'fabric',1);F_(2,'Sofa back',23.5,30,9.1,9.7,1.5,1.5,'fabric');F_(2,'Coffee table',25,28.5,3.8,5.4,0,1.3,'wood');
 F_(2,'Bookshelves',32,36.9,0.25,1.4,0,7,'wood',1);F_(2,'Easy chair',33,34.8,3.4,5.2,0,2.6,'fabric');
-// Study nook (7.25 x 7.5 ft): two desk places along the built wall, looking across the light well
-F_(2,'Desk',35.3,37,11,16,0,2.5,'wood',1);F_(2,'Desk chair',33.8,35,11.8,13,0,2.8,'fabric');F_(2,'Desk chair',33.8,35,14,15.2,0,2.8,'fabric');
+F_(2,'Easy chair',23,24.8,11,12.8,0,2.6,'fabric');F_(2,'Easy chair',26,27.8,11,12.8,0,2.6,'fabric');F_(2,'Side table',25,25.8,11.5,12.3,0,2,'wood');
+// Study nook (7.25 x 4 ft, open to the lounge): desk along the built wall, looking across the slot
+F_(2,'Desk',35.3,37,13.7,17.3,0,2.5,'wood',1);F_(2,'Desk chair',33.8,35,14.9,16.1,0,2.8,'fabric');
 // Store (5 x 7 ft) off the laundry: suitcases, linen, seasonal clothes
 F_(2,'Store shelves',20.2,24.8,22.6,24.3,0,7,'wood',1);F_(2,'Store shelves',20.2,21.6,17.8,22.4,0,7,'wood');
 // Laundry (5 x 7 ft, over the kitchen)

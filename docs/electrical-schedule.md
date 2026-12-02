@@ -6,8 +6,8 @@ Generated from `house-data.js` by `tools/make-electrical.js`. Counts are a plann
 
 | Point | Ground | 1st floor | 2nd floor | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Switchboard | 6 | 19 | 25 | 50 |
-| Light point (ceiling) | 25 | 25 | 23 | 73 |
+| Switchboard | 6 | 19 | 26 | 51 |
+| Light point (ceiling) | 25 | 25 | 25 | 75 |
 | Ceiling fan | 0 | 4 | 5 | 9 |
 | 6A socket (sockets come in pairs) | 8 | 25 | 24 | 57 |
 | 16A power socket | 3 | 11 | 1 | 15 |
@@ -55,13 +55,13 @@ Generated from `house-data.js` by `tools/make-electrical.js`. Counts are a plann
 | Second floor | Hall | 1× Light point, 3× Switchboard |
 | Second floor | Landing | 1× Light point, 1× 6A socket, 1× Switchboard, 1× Distribution board |
 | Second floor | Laundry | 1× Light point, 1× Exhaust fan, 1× 6A socket, 2× Switchboard, 1× 16A power socket |
-| Second floor | Lounge | 2× Light point, 1× Ceiling fan, 1× AC point 16A + concealed copper pipe & drain, 5× 6A socket, 1× Data / TV / Wi-Fi point |
+| Second floor | Lounge | 4× Light point, 1× Ceiling fan, 1× AC point 16A + concealed copper pipe & drain, 5× 6A socket, 1× Switchboard, 1× Data / TV / Wi-Fi point |
 | Second floor | Master bath | 1× Light point, 1× Exhaust fan, 1× Geyser 16A, 1× 6A socket, 1× Switchboard |
 | Second floor | Master bed | 2× Light point, 1× Ceiling fan, 1× AC point 16A + concealed copper pipe & drain, 2× Switchboard, 2× 6A socket |
 | Second floor | Sit-out | 2× Light point |
-| Second floor | Stair | 1× Light point, 1× 6A socket, 2× Switchboard |
+| Second floor | Stair | 1× Light point, 1× 6A socket, 3× Switchboard |
 | Second floor | Store | 1× Light point, 1× Switchboard |
-| Second floor | Study nook | 1× Light point, 1× Ceiling fan, 4× 6A socket, 1× Switchboard, 1× Data / TV / Wi-Fi point |
+| Second floor | Study nook | 1× Light point, 1× Ceiling fan, 4× 6A socket, 1× Data / TV / Wi-Fi point |
 | Second floor | Upper lobby | 2× Light point, 1× 6A socket, 1× Switchboard, 1× CCTV camera |
 
 ## Rules behind the layout

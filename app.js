@@ -168,9 +168,9 @@ function heliconia(g,x,z,y0){for(let k=0;k<7;k++){const yaw=rnd()*Math.PI*2;leaf
 // ---------- Central hall: short trailing plants from planters around the 2nd-floor opening (the only greenery left) ----------
 {const gy=BASE[1];
 // trailing pothos / money plant from planter boxes hung inside the 2nd-floor opening, cascading down into the central hall
-const top=BASE[2]-0.9;[[WELL[0]+0.05,WELL[1]-0.05,WELL[2]+0.05,WELL[2]+0.6],[WELL[0]+0.05,WELL[1]-0.05,WELL[3]-0.6,WELL[3]-0.05]].forEach(b=>box(G[2],b[0],b[1],top,top+0.75,b[2],b[3],0x8a8e90));
+const top=BASE[2]-0.9;[[WELL[0]+0.05,WELL[1]-0.05,WELL[3]-0.55,WELL[3]-0.05]].forEach(b=>box(G[2],b[0],b[1],top,top+0.75,b[2],b[3],0x8a8e90));
 const pts=[];const run=(x0,x1,z0,z1)=>{const L=Math.hypot(x1-x0,z1-z0),k=Math.round(L/0.45);for(let i=0;i<=k;i++){const t=i/k;pts.push([x0+(x1-x0)*t,z0+(z1-z0)*t]);}};
-run(WELL[0]+0.3,WELL[1]-0.3,WELL[2]+0.35,WELL[2]+0.35);run(WELL[0]+0.3,WELL[1]-0.3,WELL[3]-0.35,WELL[3]-0.35);
+run(WELL[0]+0.3,WELL[1]-0.3,WELL[3]-0.35,WELL[3]-0.35);
 const mats4=[];pts.forEach(([x,z])=>{let len=1.2+rnd()*1.8;const n=Math.round(len/0.28);
  for(let j=0;j<n;j++){const d=new T.Object3D();d.position.set(x+(rnd()-0.5)*0.25,top+0.6-j*0.28,z+(rnd()-0.5)*0.25);d.rotation.order='YXZ';d.rotation.y=rnd()*Math.PI*2;d.rotation.x=0.9+rnd()*0.7;const sc=0.75+rnd()*0.5;d.scale.set(sc,sc,sc);d.updateMatrix();mats4.push(d.matrix.clone());}});
 if(T.InstancedMesh&&mats4.length){const vg=new T.PlaneGeometry(0.42,0.46);vg.translate(0,0.23,0);const im=new T.InstancedMesh(vg,vineMat,mats4.length);mats4.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=true;im.instanceMatrix.needsUpdate=true;G[2].add(im);}
@@ -431,7 +431,7 @@ label(labT,'Steel grille under the skylight',(WELL[0]+WELL[1])/2,TY+9,WELL[2]);l
 // Breeze from the back (SW) through the bedrooms' back windows and open doors, into the central hall, up the open well and out of the skylight vents
 const paths=[[[-8,14,6],[2.5,14,6],[9,14,8.5],[14.5,14,10.2],[18,14,11],[23,14.5,13],[25,16,13.8],[25,TY+1.8,13.8],[25,TY+1.8,4],[25,TY+9,-2]],
 [[-8,14,19],[2.5,14,19],[9,14,16],[14.5,14,14.4],[18,14,14],[22,14.5,14.5],[27,16,14.5],[27,TY+1.8,14.5],[27,TY+1.8,21],[27,TY+9,27]],
-[[-8,25,6],[2.5,25,6],[9,25,8.5],[14.5,25,10.2],[18,25,11],[22,26,13],[22,TY+1.8,13],[22,TY+1.8,4],[22,TY+9,-2]]];
+[[-8,25,6],[2.5,25,6],[9,25,8.5],[14.5,25,10.2],[18,25,11],[22,26,14.5],[22,TY+1.8,14.5],[22,TY+1.8,4],[22,TY+9,-2]]];
 const cum=p=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]));return c;};
 const at=(p,c,u)=>{const d=u*c[c.length-1];let i=1;while(i<c.length-1&&c[i]<d)i++;const t=(d-c[i-1])/((c[i]-c[i-1])||1);return [0,1,2].map(k=>p[i-1][k]+(p[i][k]-p[i-1][k])*t);};
 const pm=new T.MeshBasicMaterial({color:0x2f8ad8,toneMapped:false});const pg=new T.SphereGeometry(0.35,10,8);

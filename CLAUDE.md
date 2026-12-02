@@ -58,7 +58,7 @@ for thinking through the design and briefing the architect. It is **not** a cons
 1. **Light and air without side windows.** Neighbours will build on the NW and SE walls, so no room may
    depend on a window in those walls. Light comes from the courtyard, the SW back court, skylights,
    and the NE road front.
-2. **Skylit central hall** (light well `WELL` x20–30, z10–17.5, 10 × 7.5 ft): owner's decision 2 Dec 2026, no open courtyard. The dining
+2. **Skylit central hall** (light-and-air slot `WELL` x20–30, z13.5–17.5, 10 × 4 ft; shrunk from 10 × 7.5 to save space, 2 Dec 2026): owner's decision 2 Dec 2026, no open courtyard. The dining
    hall sits under it, open to the living room and the lobby; the 2nd-floor opening stays open (glass balustrade on the gallery, laundry
    and store sides) so a vented glass skylight on the roof lights both floors (Brahmasthan kept light and uncluttered).
    **Built work is fixed (owner, 2 Dec 2026):** the ground floor and the 1st-floor shops + stair are built; only the home part is designed.
