@@ -122,8 +122,10 @@ G.concat(LB,[gT,gP,gN,air,labT,gC]).forEach(g=>S.add(g));
 LV.forEach((l,i)=>build(l,BASE[i],G[i],LB[i],i));
 
 function stairs(g,base){const rh=10.5/18,rn=0.845;
-for(let i=0;i<9;i++)box(g,35.2,38,base,base+(i+1)*rh,19.3-(i+1)*rn,19.3-i*rn,C.stair);
-for(let j=0;j<9;j++)box(g,38,40.8,base,base+5.25+(j+1)*rh,11.7+j*rn,11.7+(j+1)*rn,C.stair);}
+const [a0,a1,b0,b1]=STAIR,wf=(a1-a0-0.6)/2,top=b1-0.2,r2=(b1-b0-3.2)/9;
+for(let i=0;i<9;i++)box(g,a0+0.2,a0+0.2+wf,base,base+(i+1)*rh,top-(i+1)*r2,top-i*r2,C.stair);
+box(g,a0+0.2,a1-0.2,base+5.1,base+5.25,b0+0.2,top-9*r2,C.stair);
+for(let j=0;j<9;j++)box(g,a1-0.2-wf,a1-0.2,base,base+5.25+(j+1)*rh,top-9*r2+j*r2,top-9*r2+(j+1)*r2,C.stair);}
 function istair(g,base){const rh=10.5/18,rn=0.62;
 for(let i=0;i<9;i++){const t=base+(i+1)*rh;box(g,9.8-(i+1)*rn,9.8-i*rn,t-0.15,t,17.2,20.8,C.wood);}
 for(let j=0;j<9;j++){const t=base+5.25+(j+1)*rh;box(g,4.2+j*rn,4.2+(j+1)*rn,t-0.15,t,20.9,24.3,C.wood);}
@@ -166,9 +168,9 @@ function heliconia(g,x,z,y0){for(let k=0;k<7;k++){const yaw=rnd()*Math.PI*2;leaf
 // ---------- Central hall: short trailing plants from planters around the 2nd-floor opening (the only greenery left) ----------
 {const gy=BASE[1];
 // trailing pothos / money plant from planter boxes hung inside the 2nd-floor opening, cascading down into the central hall
-const top=BASE[2]-0.9;[[16.55,25.95,10.55,11.1],[16.55,25.95,17.35,17.95],[16.55,17.1,11.1,17.35],[25.4,25.95,11.1,17.35]].forEach(b=>box(G[2],b[0],b[1],top,top+0.75,b[2],b[3],0x8a8e90));
+const top=BASE[2]-0.9;[[WELL[0]+0.05,WELL[1]-0.05,WELL[2]+0.05,WELL[2]+0.6],[WELL[0]+0.05,WELL[1]-0.05,WELL[3]-0.6,WELL[3]-0.05]].forEach(b=>box(G[2],b[0],b[1],top,top+0.75,b[2],b[3],0x8a8e90));
 const pts=[];const run=(x0,x1,z0,z1)=>{const L=Math.hypot(x1-x0,z1-z0),k=Math.round(L/0.45);for(let i=0;i<=k;i++){const t=i/k;pts.push([x0+(x1-x0)*t,z0+(z1-z0)*t]);}};
-run(16.8,25.7,10.85,10.85);run(16.8,25.7,17.65,17.65);run(16.85,16.85,11.3,17.2);run(25.7,25.7,11.3,17.2);
+run(WELL[0]+0.3,WELL[1]-0.3,WELL[2]+0.35,WELL[2]+0.35);run(WELL[0]+0.3,WELL[1]-0.3,WELL[3]-0.35,WELL[3]-0.35);
 const mats4=[];pts.forEach(([x,z])=>{let len=1.2+rnd()*1.8;const n=Math.round(len/0.28);
  for(let j=0;j<n;j++){const d=new T.Object3D();d.position.set(x+(rnd()-0.5)*0.25,top+0.6-j*0.28,z+(rnd()-0.5)*0.25);d.rotation.order='YXZ';d.rotation.y=rnd()*Math.PI*2;d.rotation.x=0.9+rnd()*0.7;const sc=0.75+rnd()*0.5;d.scale.set(sc,sc,sc);d.updateMatrix();mats4.push(d.matrix.clone());}});
 if(T.InstancedMesh&&mats4.length){const vg=new T.PlaneGeometry(0.42,0.46);vg.translate(0,0.23,0);const im=new T.InstancedMesh(vg,vineMat,mats4.length);mats4.forEach((m,i)=>im.setMatrixAt(i,m));im.castShadow=true;im.instanceMatrix.needsUpdate=true;G[2].add(im);}
@@ -177,18 +179,18 @@ if(T.InstancedMesh&&mats4.length){const vg=new T.PlaneGeometry(0.42,0.46);vg.tra
 [4,9,19].forEach(z=>{box(G[1],0.6,1.9,10.5,11.6,z-0.65,z+0.65,0x9a958c);const s=new T.Mesh(new T.SphereGeometry(0.6,12,10),M(C.leaf));s.position.set(1.25,12.0,z);s.castShadow=true;G[1].add(s);});
 box(G[1],59.8,60.2,10.5,14,21.2,24.5,C.wall);
 box(G[2],1.95,2.25,21.5,30,1,11,C.jaali,0.7);
-box(G[2],44,60,21,28,24.3,24.7,C.wall);
+box(G[2],STAIR[1],60,21,28,24.3,24.7,C.wall);
 const GR=0x2b2b2b;
 const vbars=(g,x,z0,z1,y0,y1,sp)=>{for(let z=z0+sp/2;z<z1;z+=sp)box(g,x-0.04,x+0.04,y0,y1,z-0.04,z+0.04,GR);box(g,x-0.06,x+0.06,y0,y0+0.12,z0,z1,GR);box(g,x-0.06,x+0.06,y1-0.12,y1,z0,z1,GR);};
 const xbars=(g,z,x0,x1,y0,y1,sp)=>{for(let x=x0+sp/2;x<x1;x+=sp)box(g,x-0.04,x+0.04,y0,y1,z-0.04,z+0.04,GR);box(g,x0,x1,y1-0.12,y1,z-0.06,z+0.06,GR);};
 const grid=(g,x0,x1,z0,z1,y,sp)=>{for(let x=x0+sp/2;x<x1;x+=sp)box(g,x-0.05,x+0.05,y,y+0.12,z0,z1,GR);for(let z=z0+sp/2;z<z1;z+=sp)box(g,x0,x1,y,y+0.12,z-0.05,z+0.05,GR);};
-vbars(G[2],59.9,0,24.5,21,30.6,0.5);xbars(G[1],19.3,36,40,10.5,17.5,0.35);
-xbars(G[2],24.5,44,60,28,30.6,0.5);
-grid(G[2],44,60,12.25,24.5,30.6,1);grid(G[2],56,60,0,12.25,30.6,1);
-grid(G[2],16.5,26,10.5,18,31.1,1);
+vbars(G[2],59.9,0,24.5,21,30.6,0.5);xbars(G[1],STAIR[3]-0.5,STAIR[0]+0.2,STAIR[0]+0.2+(STAIR[1]-STAIR[0]-0.6)/2,10.5,17.5,0.35);
+xbars(G[2],24.5,STAIR[1],60,28,30.6,0.5);
+grid(G[2],STAIR[1],60,STAIR[2],24.5,30.6,1);grid(G[2],56,60,0,STAIR[2],30.6,1);
+grid(G[2],WELL[0],WELL[1],WELL[2],WELL[3],31.1,1);
 grid(G[2],0,2.5,0,24.5,31.1,1);
 vbars(G[1],-0.05,0,24.5,17.5,31,0.6);
-for(let x=45;x<=59;x+=2)box(gP,x-0.2,x+0.2,30,30.4,12.25,24.5,C.wood);
+for(let x=STAIR[1]+0.75;x<=59;x+=2)box(gP,x-0.2,x+0.2,30,30.4,STAIR[2],24.5,C.wood);
 box(gP,59.2,59.6,21,30,12.6,13,C.wood);box(gP,59.2,59.6,21,30,23.8,24.2,C.wood);
 
 const F=0xf2efe8,W2=0x9b6b43,SO=0x5b6b7a;
@@ -393,20 +395,21 @@ const DL=new T.MeshStandardMaterial({color:0xfffaf0,emissive:0xfff1d6,emissiveIn
 }
 
 (typeof SHAFTS!=='undefined'?SHAFTS:[]).forEach(sh=>{[0,1,2].forEach(l=>{box(G[l],sh[1]+0.05,sh[2]-0.05,BASE[l]-0.5,BASE[l]+10,sh[3]+0.05,sh[4]-0.05,0x9a958c);});box(gT,sh[1]+0.05,sh[2]-0.05,31.5,34,sh[3]+0.05,sh[4]-0.05,0x9a958c);label(LB[1],sh[0],(sh[1]+sh[2])/2,BASE[1]+11.5,(sh[3]+sh[4])/2,0.6);label(LB[2],sh[0],(sh[1]+sh[2])/2,BASE[2]+11.5,(sh[3]+sh[4])/2,0.6);});
-box(G[0],36,58,0,7,0.4,2,0xd9d4c8);box(G[1],36,58,10.5,17.5,0.4,2,0xd9d4c8);
+box(G[0],HX+1,58,0,7,0.4,2,0xd9d4c8);box(G[1],HX+1,58,10.5,17.5,0.4,2,0xd9d4c8);
 box(G[0],3,20,0,5,1,6,0x9a8a70);box(G[0],3,15,0,4,10,15,0x9a8a70);
 S.add(new T.AmbientLight(0xffffff,0.18));
 const TY=31.5;
-[[2.5,16.5,0,24.5],[16.5,26,0,10.5],[16.5,26,18,24.5],[26,35,0,24.5],[35,44,0,11.5],[35,41,19.5,24.5],[41,44,11.5,24.5],[44,56,0,12.25]].forEach(s=>box(gT,s[0],s[1],TY-0.5,TY,s[2],s[3],C.slab));
-[['x',0,2.5,56],['x',24.5,2.5,44],['z',2.5,0,24.5],['z',44,12.25,24.5],['x',12.25,44,56],['z',56,0,12.25]].forEach(p=>{if(p[0]==='x')box(gT,p[2],p[3],TY,TY+3.5,p[1]-0.2,p[1]+0.2,C.wall);else box(gT,p[1]-0.2,p[1]+0.2,TY,TY+3.5,p[2],p[3],C.wall);});
-box(gT,35,41,TY,TY+8,11.3,11.7,C.wall);box(gT,35,37,TY,TY+8,19.3,19.7,C.wall);box(gT,39.5,41,TY,TY+8,19.3,19.7,C.wall);box(gT,34.8,35.2,TY,TY+8,11.5,19.5,C.wall);
-box(gT,40.8,41.2,TY,TY+8,11.5,19.5,C.glass,0.35);
-box(gT,34.6,41.4,TY+8,TY+8.5,11.1,19.9,C.slab);
+const TSLAB=[[2.5,WELL[0],0,24.5],[WELL[0],WELL[1],0,WELL[2]],[WELL[0],WELL[1],WELL[3],24.5],[WELL[1],HX,0,24.5],[HX,56,0,STAIR[2]],[STAIR[0],STAIR[1],STAIR[3],24.5]];
+TSLAB.forEach(s=>box(gT,s[0],s[1],TY-0.5,TY,s[2],s[3],C.slab));
+[['x',0,2.5,56],['x',24.5,2.5,STAIR[1]],['z',2.5,0,24.5],['z',STAIR[1],STAIR[2],24.5],['x',STAIR[2],STAIR[1],56],['z',56,0,STAIR[2]]].forEach(p=>{if(p[0]==='x')box(gT,p[2],p[3],TY,TY+3.5,p[1]-0.2,p[1]+0.2,C.wall);else box(gT,p[1]-0.2,p[1]+0.2,TY,TY+3.5,p[2],p[3],C.wall);});
+{const [a0,a1,b0,b1]=STAIR;box(gT,a0,a1,TY,TY+8,b0-0.2,b0+0.2,C.wall);box(gT,a0,a0+0.8,TY,TY+8,b1-0.2,b1+0.2,C.wall);box(gT,a0+3.8,a1,TY,TY+8,b1-0.2,b1+0.2,C.wall);box(gT,a0-0.2,a0+0.2,TY,TY+8,b0,b1,C.wall);
+box(gT,a1-0.2,a1+0.2,TY,TY+8,b0,b1,C.glass,0.35);
+box(gT,a0-0.4,a1+0.4,TY+8,TY+8.5,b0-0.4,b1+0.4,C.slab);}
 const tank=new T.Mesh(new T.CylinderGeometry(2,2,4,20),M(0x2a2a2a));tank.position.set(6,TY+9,12);[[4.1,10.1],[7.6,10.1],[4.1,13.6],[7.6,13.6]].forEach(p=>box(gT,p[0],p[0]+0.3,TY,TY+7,p[1],p[1]+0.3,0x55575a));box(gT,3.9,8.1,TY+7,TY+7.2,9.9,14.1,0x55575a);
 {const sw=new T.Mesh(new T.BoxGeometry(5,0.2,3),M(0x22344e));sw.position.set(10,TY+1.2,6);sw.rotation.x=0.5;sw.castShadow=true;gT.add(sw);}tank.castShadow=true;gT.add(tank);
-[[16.5,10.5],[26,10.5],[16.5,18],[26,18]].forEach(p=>box(gT,p[0]-0.25,p[0]+0.25,TY,TY+3,p[1]-0.25,p[1]+0.25,0x55575a));
-[0.8,1.6,2.4].forEach(d=>{const y=TY+d;box(gT,16.5,26,y,y+0.12,10.35,10.65,C.wall);box(gT,16.5,26,y,y+0.12,17.85,18.15,C.wall);box(gT,16.35,16.65,y,y+0.12,10.5,18,C.wall);box(gT,25.85,26.15,y,y+0.12,10.5,18,C.wall);});
-box(gT,15.9,26.6,TY+3,TY+3.25,9.9,18.6,0xbfe3f2,0.38);
+[[WELL[0],WELL[2]],[WELL[1],WELL[2]],[WELL[0],WELL[3]],[WELL[1],WELL[3]]].forEach(p=>box(gT,p[0]-0.25,p[0]+0.25,TY,TY+3,p[1]-0.25,p[1]+0.25,0x55575a));
+[0.8,1.6,2.4].forEach(d=>{const y=TY+d;box(gT,WELL[0],WELL[1],y,y+0.12,WELL[2]-0.15,WELL[2]+0.15,C.wall);box(gT,WELL[0],WELL[1],y,y+0.12,WELL[3]-0.15,WELL[3]+0.15,C.wall);box(gT,WELL[0]-0.15,WELL[0]+0.15,y,y+0.12,WELL[2],WELL[3],C.wall);box(gT,WELL[1]-0.15,WELL[1]+0.15,y,y+0.12,WELL[2],WELL[3],C.wall);});
+box(gT,WELL[0]-0.6,WELL[1]+0.6,TY+3,TY+3.25,WELL[2]-0.6,WELL[3]+0.6,0xbfe3f2,0.38);
 // ---------- Skylights and high ventilators (light + air for rooms with no window) ----------
 {const skyMat=new T.MeshStandardMaterial({color:0xfffdf2,emissive:0xfff3d0,emissiveIntensity:0.9,roughness:1});
 (typeof skylights!=='undefined'?skylights:[]).forEach(([n,x0,x1,z0,z1])=>{
@@ -420,15 +423,15 @@ P(b+7,b+8.5,0.25,0xdfe8ea,0.85);for(let k=1;k<5;k++)P(b+7+k*0.3-0.02,b+7+k*0.3+0
 for(let i=0;i<3;i++){const gr=new T.Group();gr.position.set(18.5+i*4.5,TY+1.4,4.5);gr.rotation.y=-Math.PI/4;const p=new T.Mesh(new T.BoxGeometry(4,0.12,3),M(0x22344e));p.rotation.x=0.4;p.castShadow=true;gr.add(p);gT.add(gr);}
 box(gT,3.5,12.5,TY,TY+1.2,1,2.4,0x9a958c);box(gT,3.5,12.5,TY+1.2,TY+1.8,1,2.4,C.leaf);
 box(gT,4.5,12.5,TY,TY+1.2,22.1,23.5,0x9a958c);box(gT,4.5,12.5,TY+1.2,TY+1.8,22.1,23.5,C.leaf);
-label(labT,'Glass skylight over the central hall (vented)',21.25,TY+6.5,14.25);label(labT,'Stair skylight',38,TY+10,15.5);label(labT,'Water tank (SW)',6,TY+13,12);label(labT,'Solar water heater',10,TY+4,6);label(labT,'Solar panels',23,TY+5,4.5);label(labT,'Terrace garden',9.5,TY+4,12);label(labT,'Open sit-out',52,25,18);label(labT,'Shops + godown',50,5,5);
+label(labT,'Glass skylight over the light well (vented)',(WELL[0]+WELL[1])/2,TY+6.5,(WELL[2]+WELL[3])/2);label(labT,'Stair head',(STAIR[0]+STAIR[1])/2,TY+10,(STAIR[2]+STAIR[3])/2);label(labT,'Water tank (SW)',6,TY+13,12);label(labT,'Solar water heater',10,TY+4,6);label(labT,'Solar panels',23,TY+5,4.5);label(labT,'Terrace garden',9.5,TY+4,12);label(labT,'Open sit-out',53,25,18.5);label(labT,'Shops + godown',50,5,5);
 
 box(gN,0,60,-0.5,34,-14,-0.35,0xb5b3ac,0.28);box(gN,0,60,-0.5,34,24.85,38,0xb5b3ac,0.28);
-label(labT,'Steel grille under the skylight',21.25,TY+9,10);label(gC,'Road side · NE',68,2,12);label(gC,'Back · SW',-8,2,12);label(gC,'NW neighbour',30,2,-4);label(gC,'SE neighbour',30,2,29);
+label(labT,'Steel grille under the skylight',(WELL[0]+WELL[1])/2,TY+9,WELL[2]);label(gC,'Road side · NE',68,2,12);label(gC,'Back · SW',-8,2,12);label(gC,'NW neighbour',30,2,-4);label(gC,'SE neighbour',30,2,29);
 
 // Breeze from the back (SW) through the bedrooms' back windows and open doors, into the central hall, up the open well and out of the skylight vents
-const paths=[[[-8,14,20],[2.5,14,20],[8,14,18.6],[11.5,14,15.2],[14.5,14,15],[18,14.5,14],[21,16,14],[21,TY+1.8,14],[21,TY+1.8,4],[21,TY+9,-2]],
-[[-8,14,6],[2.5,14,6],[10,14,8.5],[14,14,9],[19,14,9.6],[24,14,10],[24.4,15,12.5],[24.4,TY+1.8,13],[24.4,TY+1.8,21],[24.4,TY+9,27]],
-[[-8,25,6],[2.5,25,6],[9,25,9],[10,25,12.5],[12.5,25,13.2],[15,25,13.5],[19,26,14],[23,TY+1.8,14],[23,TY+1.8,4],[23,TY+9,-2]]];
+const paths=[[[-8,14,6],[2.5,14,6],[9,14,8.5],[14.5,14,10.2],[18,14,11],[23,14.5,13],[25,16,13.8],[25,TY+1.8,13.8],[25,TY+1.8,4],[25,TY+9,-2]],
+[[-8,14,19],[2.5,14,19],[9,14,16],[14.5,14,14.4],[18,14,14],[22,14.5,14.5],[27,16,14.5],[27,TY+1.8,14.5],[27,TY+1.8,21],[27,TY+9,27]],
+[[-8,25,6],[2.5,25,6],[9,25,8.5],[14.5,25,10.2],[18,25,11],[22,26,13],[22,TY+1.8,13],[22,TY+1.8,4],[22,TY+9,-2]]];
 const cum=p=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]));return c;};
 const at=(p,c,u)=>{const d=u*c[c.length-1];let i=1;while(i<c.length-1&&c[i]<d)i++;const t=(d-c[i-1])/((c[i]-c[i-1])||1);return [0,1,2].map(k=>p[i-1][k]+(p[i][k]-p[i-1][k])*t);};
 const pm=new T.MeshBasicMaterial({color:0x2f8ad8,toneMapped:false});const pg=new T.SphereGeometry(0.35,10,8);
@@ -457,7 +460,7 @@ let lvlW=1;const keys={f:0,b:0,l:0,r:0};
 const LVLN=['Ground floor','1st floor','2nd floor','Terrace'];
 const BLK=[[],[],[],[]];
 LV.forEach((l,i)=>l.forEach(r=>{if(r[1]==='void'||r[1]==='air')BLK[i].push([r[2],r[3],r[4],r[5]]);}));
-BLK[3].push([16.5,26,10.5,18],[-9,2.5,-9,40],[44,70,12.25,40],[56,70,-9,12.25]);
+BLK[3].push(WELL,[-9,2.5,-9,40],[STAIR[1],70,STAIR[2],40],[56,70,-9,STAIR[2]]);
 function eyeY(l){return (l===3?TY:BASE[l])+5.2;}
 function free(x,z){const L=lvlW,r=0.6;
 if(z<0.4||z>24.1||x<0.4||x>(L===0?78:59.6))return false;
@@ -466,7 +469,7 @@ for(const b of BLK[L]){if(x>b[0]&&x<b[1]&&z>b[2]&&z<b[3])return false;}
 return true;}
 function step(d){const nx=eye.x+Math.cos(yaw)*d,nz=eye.z+Math.sin(yaw)*d;if(free(nx,nz)){eye.x=nx;eye.z=nz;}else if(free(nx,eye.z))eye.x=nx;else if(free(eye.x,nz))eye.z=nz;}
 const inS=(x0,x1,z0,z1)=>eye.x>x0&&eye.x<x1&&eye.z>z0&&eye.z<z1;
-function stairOpts(){const c=inS(35,41,11.5,19.5);if(!c)return [null,null];return [lvlW<3?lvlW+1:null,lvlW>0?lvlW-1:null];}
+function stairOpts(){const c=inS(STAIR[0],STAIR[1],STAIR[2],STAIR[3]);if(!c)return [null,null];return [lvlW<3?lvlW+1:null,lvlW>0?lvlW-1:null];}
 let lastOpt='';
 function updWalkUI(){const o=stairOpts();const k=o.join(',')+lvlW;if(k===lastOpt)return;lastOpt=k;
 document.getElementById('upF').disabled=o[0]===null;document.getElementById('dnF').disabled=o[1]===null;
@@ -598,11 +601,11 @@ const RN=3000,RLEN=1.3,RV=34,RW=0.3; // drops, streak length ft, fall speed ft/s
 const inQ=(x,z,r)=>x>r[0]&&x<r[1]&&z>r[2]&&z<r[3];
 // Where a drop stops: [x0,x1,z0,z1,height]. First match wins.
 const rainStops=[
-[15.9,26.6,9.9,18.6,TY+3.25],// glass skylight keeps the central hall dry
-[34.6,41.4,11.1,19.9,TY+8.5],// stair head
+[WELL[0]-0.6,WELL[1]+0.6,WELL[2]-0.6,WELL[3]+0.6,TY+3.25],// glass skylight keeps the light well dry
+[STAIR[0]-0.4,STAIR[1]+0.4,STAIR[2]-0.4,STAIR[3]+0.4,TY+8.5],// stair head
 [0,2.5,0,24.5,BASE[1]],        // back court: through the roof grid onto the 1st-floor court
-[56,60,0,12.25,BASE[2]],     // road deck: through the grille roof
-[44,60,12.25,24.5,BASE[2]],  // sit-out: through the pergola grille
+[56,60,0,STAIR[2],BASE[2]],     // road deck: through the grille roof
+[STAIR[1],60,STAIR[2],24.5,BASE[2]],  // sit-out: through the pergola grille
 [0,60,0,24.5,TY]];           // everything else: the terrace
 function rainFloor(x,z){
 if(gN.visible&&x>0&&x<60&&((z>-14&&z<-0.35)||(z>24.85&&z<38)))return 34;
@@ -621,13 +624,13 @@ rainStep(0);
 // Wet, open-to-rain surfaces and the rainwater downpipes (shown only while it rains)
 const gWet=new T.Group();gRain.add(gWet);
 box(gWet,0.05,2.45,BASE[1]+0.02,BASE[1]+0.07,0.05,24.45,0x6f8aa3,0.45);
-box(gWet,56.05,59.95,BASE[2]+0.02,BASE[2]+0.07,0.05,12.2,0x6f8aa3,0.45);
-box(gWet,44.05,59.95,BASE[2]+0.02,BASE[2]+0.07,12.3,24.45,0x6f8aa3,0.45);
-[[2.5,16.5,0,24.5],[16.5,26,0,10.5],[16.5,26,18,24.5],[26,35,0,24.5],[35,41,0,11.5],[35,41,19.5,24.5],[41,44,0,24.5],[44,56,0,12.25]].forEach(r=>box(gWet,r[0]+0.05,r[1]-0.05,TY+0.02,TY+0.07,r[2]+0.05,r[3]-0.05,0x6f8aa3,0.4));
+box(gWet,56.05,59.95,BASE[2]+0.02,BASE[2]+0.07,0.05,STAIR[2]-0.05,0x6f8aa3,0.45);
+box(gWet,STAIR[1]+0.05,59.95,BASE[2]+0.02,BASE[2]+0.07,STAIR[2]+0.05,24.45,0x6f8aa3,0.45);
+TSLAB.forEach(r=>box(gWet,r[0]+0.05,r[1]-0.05,TY+0.02,TY+0.07,r[2]+0.05,r[3]-0.05,0x6f8aa3,0.4));
 [[12,-0.45],[40,-0.45],[12,24.95],[40,24.95]].forEach(p=>box(gWet,p[0]-0.2,p[0]+0.2,0,TY+0.3,p[1]-0.2,p[1]+0.2,0x3f6f9a));
 label(gWet,'Rainwater downpipe',40,TY-4,-1.5,0.8);label(gWet,'Back court gets wet: slope + drain',1.25,BASE[1]+3,12,0.8);
-label(gWet,'Central hall stays dry under the glass skylight',21.25,TY+5,14.25,0.8);
-const rainHint='Monsoon rain, blowing in from the south-west. The glass skylight keeps the central hall dry (keep the louvre gap above it narrow, or slanting rain gets in). Rain falls through the steel grids onto the back court, the road deck and the sit-out: give those floors a slight slope, a floor drain and a raised door threshold. The terrace drains through downpipes on the neighbour-wall sides into the rainwater recharge pit.';
+label(gWet,'Light well stays dry under the glass skylight',(WELL[0]+WELL[1])/2,TY+5,(WELL[2]+WELL[3])/2,0.8);
+const rainHint='Monsoon rain, blowing in from the south-west. The glass skylight keeps the light well and dining hall dry (keep the louvre gap above it narrow, or slanting rain gets in). Rain falls through the steel grids onto the back court, the road deck and the sit-out: give those floors a slight slope, a floor drain and a raised door threshold. The terrace drains through downpipes on the neighbour-wall sides into the rainwater recharge pit.';
 document.getElementById('cRain').addEventListener('change',e=>{raining=e.target.checked;S.fog=raining?new T.Fog(0x9aa3ab,90,320):null;sunUpdate();});
 
 // ---------- Wall editor: tap a wall to delete it or change its height; add new walls ----------

@@ -96,9 +96,9 @@ add(0, 'M', 58.5, 24.0, 'Back entry corridor', 'meters: Shop ×4, Home, Common (
 add(0, 'EP', 61.0, 23.5, 'Footpath', 'earth pit 1 (main)'); add(0, 'EP', 61.0, 21.5, 'Footpath', 'earth pit 2 (main)'); add(0, 'EP', 2.0, 23.5, 'Back', 'earth pit 3 (lightning arrester / solar)');
 add(0, 'C', 59.5, 23.5, 'Back entry corridor', 'street gate'); add(0, 'V', 59.6, 22.0, 'Back entry corridor', 'call button at street');
 add(0, 'C', 38, 20, 'Common stair', 'stair landing'); add(1, 'C', 38, 20, 'Landing', 'landing + grille gate'); add(2, 'C', 40, 22, 'Upper lobby', 'upper lobby');
-add(1, 'V', 35.4, 22.2, 'Landing', 'home door'); add(1, 'DB', 33.9, 12.6, 'Dining', 'Home DB 1st floor (beside Duct E)'); add(2, 'DB', 33.9, 12.6, 'Lounge', 'Home DB 2nd floor (beside Duct E)');
-add(0, 'DB', 36, 0.6, 'Shop', 'Shop DBs + common DB at meter bank');
-add(1, 'C', 34.5, 18.5, 'Foyer', 'inside home door');
+add(1, 'V', 38.2, 22.9, 'Passage', 'home door'); add(1, 'DB', 34.7, 23.6, 'Foyer', 'Home DB 1st floor (beside Duct E)'); add(2, 'DB', 34.7, 23.6, 'Landing', 'Home DB 2nd floor (beside Duct E)');
+add(0, 'DB', 38.2, 0.6, 'Shop', 'Shop DBs + common DB at meter bank');
+add(1, 'C', 36.2, 18.2, 'Foyer', 'inside home door');
 
 // ---------- drawing ----------
 const S = 22, PAD = 40, W = 75 * S + PAD * 2, H = 24.5 * S + PAD * 2 + 120;

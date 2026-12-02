@@ -6,7 +6,7 @@ interactive 3D website of it (three.js, no build step). The owner is not an arch
 for thinking through the design and briefing the architect. It is **not** a construction drawing.
 
 - Building: shops + godown on the ground floor, shops + home on the 1st floor, home on the 2nd floor,
-  open terrace on top. A **5-bedroom home** (2 bedrooms on the 1st floor, 3 on the 2nd) around a skylit central hall (no open courtyard).
+  open terrace on top. A **5-bedroom home** (2 bedrooms on the 1st floor, 3 on the 2nd, every bedroom 12 × 12 ft or close) around a skylit central hall (no open courtyard).
 - Household: a couple and their son; grandparents visit and use Bedroom 1 on the 1st floor (no stairs).
 - Live design brief (Claude Docs): https://claude.ai/artifact/ErsdY67Fp5bZ7CyDLRq9bj
   (private to the owner's Claude account). A copy is in `docs/design-brief.md`.
@@ -31,7 +31,7 @@ for thinking through the design and briefing the architect. It is **not** a cons
 - `npm run serve`: open http://localhost:8000 to view the site (needs internet for the three.js CDN)
 
 ## Coordinate system (feet)
-- `x`: 0 = back of plot (south-west) → 60 = road front (north-east). The back court is x0–2.5; the home runs to x35.
+- `x`: 0 = back of plot (south-west) → 60 = road front (north-east). The back court is x0–2.5; the home runs to x37.25 (the built wall between the home and the shops, constant `HX`).
 - `z`: 0 = north-west neighbour wall → 24.5 = south-east neighbour wall
 - Levels: 0 ground (y 0), 1 first (y 10.5), 2 second (y 21), terrace slab at y 31.5. Floor-to-floor 10.5 ft.
 - Compass: north lies between +x and −z; east between +x and +z. The sun model in `app.js` uses latitude 22.8°.
@@ -44,8 +44,8 @@ for thinking through the design and briefing the architect. It is **not** a cons
 - `gaps`: door openings `[level, 'x'|'z', wallPosition, from, to]`. `'x'` means the wall sits at x = wallPosition.
 - `glassE` / `solidE`: force a wall stretch to glass / solid (same format as gaps).
 - `spots`: "Jump into a room" viewpoints `[name, level, eyeX, eyeZ, lookX, lookZ, lookUp]`.
-- Stair zones used by walk mode are hard-coded in `app.js` (`stairOpts`): single common stair x35–41 z11.5–19.5
-  (ground ↔ 1st ↔ 2nd ↔ terrace; also in tests/walkability.test.js). There is no internal family stair (owner's decision). Update them if stairs move.
+- Stair zones used by walk mode are hard-coded in `app.js` (`stairOpts`): single common stair, the built stair box `STAIR` = x37.25–45.25 z12.4–21.2
+  (ground ↔ 1st ↔ 2nd ↔ terrace; the test reads the same constant). There is no internal family stair (owner's decision). Update them if stairs move.
 - Furniture and fittings live in `FURN` in `house-data.js` (one line per item; see the header there).
   `npm test` checks every item is inside a room, keeps 2 ft clear at doors and doesn't collide.
   Terrace items, grilles and jaali screens are still hard-coded in `app.js` (search `grid(`, `vbars(`).
@@ -58,9 +58,11 @@ for thinking through the design and briefing the architect. It is **not** a cons
 1. **Light and air without side windows.** Neighbours will build on the NW and SE walls, so no room may
    depend on a window in those walls. Light comes from the courtyard, the SW back court, skylights,
    and the NE road front.
-2. **Skylit central hall** (x16.5–26, z10.5–18, 9.5 × 7.5 ft): owner's decision 2 Dec 2026, no open courtyard. It is an indoor,
-   double-height space (dining sits here) open to the living room, passage and old dining bay; the 2nd-floor opening above
-   stays open so a vented glass skylight on the roof lights both floors (Brahmasthan kept light and uncluttered).
+2. **Skylit central hall** (light well `WELL` x20–30, z10–17.5, 10 × 7.5 ft): owner's decision 2 Dec 2026, no open courtyard. The dining
+   hall sits under it, open to the living room and the lobby; the 2nd-floor opening stays open (glass balustrade on the gallery, laundry
+   and store sides) so a vented glass skylight on the roof lights both floors (Brahmasthan kept light and uncluttered).
+   **Built work is fixed (owner, 2 Dec 2026):** the ground floor and the 1st-floor shops + stair are built; only the home part is designed.
+   Use the planning grid in `house-data.js` (x 2.5 / 14.5 / 20 / 30 / 37.25, z 0 / 10–12.25 / 17.5 / 24.5) so walls and bathrooms stack.
 3. **Security first.** The area is not a gated society. Glass may face only the inside courtyard.
    Every opening reachable from outside or from neighbours' roofs gets fixed steel grilles
    (courtyard and back court grids at roof level, full-height grilles on the road deck and sit-out).
