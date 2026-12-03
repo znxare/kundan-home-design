@@ -35,10 +35,12 @@ const LV=[
 [['','air',0,2.5,0,24.5],
 ['Master bed','room',2.5,14.5,0,12.25],['Bedroom 3','room',2.5,14.5,12.25,24.5],
 ['Master bath','wet',14.5,20,0,7],['Gallery','room',14.5,20,7,17.5],['Bath 2','wet',14.5,20,17.5,24.5],
-['Lounge','room',20,37.25,0,13.5],['Void','void',20,30,13.5,17.5],['Study nook','room',30,37.25,13.5,17.5],
-['Store','room',20,25,17.5,24.5],['Laundry','wet',25,30,17.5,24.5],['Landing','room',30,37.25,17.5,24.5],
-['Bath 3','wet',37.25,45.25,0,6.5],['Hall','room',37.25,45.25,6.5,12.4],['Stair','stair',37.25,45.25,12.4,21.2],['Upper lobby','room',37.25,45.25,21.2,24.5],
-['Bedroom 4','room',45.25,56,0,12.4],['Deck','open',56,60,0,12.4],['Sit-out','open',45.25,60,12.4,24.5]]];
+['Study','room',20,25,0,10.5],['Bedroom 4','room',25,37.25,0,10.5],['Passage','room',20,30,10.5,13.5],['Void','void',20,30,13.5,17.5],
+['Store','room',20,25,17.5,24.5],['Laundry','wet',25,30,17.5,24.5],['Landing','room',30,37.25,10.5,24.5],
+// Over the shops: not built up (owner, 2 Dec 2026: no second living area, keep cost down). An open front terrace + the sit-out,
+// so the whole 2nd floor gets a road-side (NE) face for morning light and breeze. Only the stair lobby is enclosed.
+['Stair','stair',37.25,45.25,12.4,21.2],['Upper lobby','room',37.25,45.25,21.2,24.5],
+['Front terrace','open',37.25,60,0,12.4],['Sit-out','open',45.25,60,12.4,24.5]]];
 const BASE=[0,10.5,21];
 // Door openings: [level, 'x' or 'z' (which coordinate the wall sits on), wall position, from, to]
 const gaps=[
@@ -55,10 +57,10 @@ const gaps=[
 [1,'x',2.5,20,22.6],            // Bedroom 2 -> back court (drying)
 // 2nd floor
 [2,'z',21.2,38,44.8],[2,'x',37.25,21.5,24.3],[2,'x',45.25,21.5,24.2],
-[2,'z',17.5,30,37.25],[2,'z',13.5,30,37.25],[2,'x',20,7,13.5],[2,'x',37.25,6.8,9.8],
+[2,'x',20,7.5,10.2],[2,'x',20,10.5,13.5],[2,'x',30,10.5,13.5],[2,'z',10.5,31.5,34.3],
 [2,'x',14.5,8.8,11.6],[2,'x',14.5,3.6,6.4],[2,'x',14.5,13,15.8],[2,'x',14.5,19.8,22.4],[2,'z',17.5,16.6,19.2],
 [2,'x',30,19,21.6],[2,'x',25,19.5,22.1],
-[2,'z',6.5,39,41.8],[2,'x',45.25,8,11],[2,'x',56,4,7]];
+];
 // Walls forced to glass: same format as gaps
 const glassE=[[1,'z',17.5,20,29.6]]; // kitchen looks into the skylit dining hall over the front counter (glass above 3 ft)
 // Walls forced solid even if they face an open space: [level,'x'|'z',fixed,from,to]
@@ -80,15 +82,15 @@ const wallEdits=[];
 // Skylights over 2nd-floor rooms: [room, x0, x1, z0, z1]
 // Fixed toughened glass on a raised curb with a steel grille under it (security), a vented gap for hot air.
 const skylights=[['Master bath',15.2,18.2,2,5.5],['Bath 2',16.5,19.5,19.2,22.8],['Laundry',25.6,28.2,18.4,22.4],['Store',20.6,24.4,18.6,21.8],
-['Landing',30.8,36.4,18.4,22.4],['Lounge',32.5,36.5,2.5,8],['Hall',38,44.5,7.2,11.7],['Bath 3',38.5,43,1.6,5.6]];
+['Landing',30.8,36.4,18.4,22.4],['Study',20.8,24,3.5,8]];
 // High frosted, louvred ventilators (7 to 8.5 ft up) in solid walls: [level, 'x'|'z', wall position, from, to]
 const ventilators=[];
 
 // Look-inside viewpoints: [button name, level, eye x, eye z, look-at x, look-at z, look up/down]
 const spots=[['Entrance view',1,36,20.5,22,12,0],['Living',1,35.5,8.5,20,3,0],['Dining hall',1,35,13.5,20,13.5,1.5],['Kitchen',1,32,21,20,21,-0.4],
 ['Lobby',1,21,16.5,15,8,0],['Bedroom 1',1,13.5,10.8,3,3,0],['Bedroom 2',1,13.5,13.8,3,22,0],
-['Master bed',2,13.5,10.8,3,3,0],['Bedroom 3',2,13.5,13.8,3,22,0],['Gallery by the slot',2,15.5,8,25,15.5,-2.5],['Lounge',2,36,11,21,5,0],
-['Upper lobby',2,44,23,32,20,0],['Bedroom 4',2,46.5,10.5,60,4,0],['Sit-out',2,46.5,23,60,13,0]];
+['Master bed',2,13.5,10.8,3,3,0],['Bedroom 3',2,13.5,13.8,3,22,0],['Gallery by the slot',2,15.5,8,25,15.5,-2.5],['Study',2,24.3,9.8,21,1,0],['Bedroom 4',2,33,9.8,27,2,0],['Passage by the slot',2,29.5,12,20.5,12,-0.5],
+['Upper lobby',2,44,23,32,20,0],['Front terrace',2,39,11,60,4,0],['Sit-out',2,46.5,23,60,13,0]];
 
 // ============================================================
 // FURNITURE AND FITTINGS
@@ -155,22 +157,20 @@ F_(2,'Basin',18.8,19.8,19.8,21,2.6,0.5,'white');F_(2,'WC',16.4,17.8,23,24.3,0,1.
 // Bedroom 3 (son, 12 x 12.25 ft): queen bed, study desk at the window, sliding wardrobe
 bedSE(2,6,11.5,17.5,24,'Bed (queen)');F_(2,'Bedside table',4.7,5.8,22.8,24.2,0,1.8,'wood');F_(2,'Bedside table',11.7,12.4,22.8,24.2,0,1.8,'wood');
 F_(2,'Desk',2.8,4.4,12.8,16.2,0,2.5,'wood',1);F_(2,'Desk chair',4.6,5.8,13.9,15.1,0,2.8,'fabric');F_(2,'Sliding wardrobe',6.5,12,12.45,14.4,0,7,'wood',1);
-// Family lounge (17.25 x 13.5 ft, over the living room and part of the old well): TV, sofa, bookshelves, reading corner by the slot
-F_(2,'TV unit',24,30,0.25,1.7,0,1.5,'wood');F_(2,'TV',24.5,29.5,0.25,0.4,2.6,3.2,'black',1);
-F_(2,'Sofa',23.5,30,6.8,9.7,0,1.5,'fabric',1);F_(2,'Sofa back',23.5,30,9.1,9.7,1.5,1.5,'fabric');F_(2,'Coffee table',25,28.5,3.8,5.4,0,1.3,'wood');
-F_(2,'Bookshelves',32,36.9,0.25,1.4,0,7,'wood',1);F_(2,'Easy chair',33,34.8,3.4,5.2,0,2.6,'fabric');
-F_(2,'Easy chair',23,24.8,11,12.8,0,2.6,'fabric');F_(2,'Easy chair',26,27.8,11,12.8,0,2.6,'fabric');F_(2,'Side table',25,25.8,11.5,12.3,0,2,'wood');
-// Study nook (7.25 x 4 ft, open to the lounge): desk along the built wall, looking across the slot
-F_(2,'Desk',35.3,37,13.7,17.3,0,2.5,'wood',1);F_(2,'Desk chair',33.8,35,14.9,16.1,0,2.8,'fabric');
+// Study (5 x 10.5 ft, off the gallery): desk under the skylight, tall bookshelf
+F_(2,'Desk',20.3,24.8,0.3,2.3,0,2.5,'wood',1);F_(2,'Desk chair',22,23.2,2.6,3.8,0,2.8,'fabric');F_(2,'Bookshelf',24.3,24.9,4.5,10.3,0,7,'wood',1);
+// Bedroom 4 (12.25 x 10.5 ft): window wall onto the front terrace (NE: morning light, road-side breeze), queen bed, sliding wardrobe, desk at the window
+bedAt(2,28.5,34,0.6,7.1,'Bed (queen)');F_(2,'Bedside table',27.2,28.3,0.4,1.8,0,1.8,'wood');F_(2,'Bedside table',34.2,35.2,0.4,1.8,0,1.8,'wood');
+F_(2,'Sliding wardrobe',25.2,27,0.4,6.8,0,7,'wood',1);F_(2,'Desk',35.5,37,7.3,10.3,0,2.5,'wood',1);F_(2,'Desk chair',34.4,35.4,8.3,9.5,0,2.8,'fabric');
+// Landing (7.25 x 14 ft): linen + shoe cupboard on the stair wall
+F_(2,'Linen & shoe cupboard',35.5,37.1,15.6,21.2,0,7,'wood',1);
 // Store (5 x 7 ft) off the laundry: suitcases, linen, seasonal clothes
 F_(2,'Store shelves',20.2,24.8,22.6,24.3,0,7,'wood',1);F_(2,'Store shelves',20.2,21.6,17.8,22.4,0,7,'wood');
 // Laundry (5 x 7 ft, over the kitchen)
 F_(2,'Washing machine',25.2,26.9,22.7,24.3,0,3,'white',1);F_(2,'Dryer (stacked)',25.2,26.9,22.7,24.3,3,2.8,'white');
 F_(2,'Utility sink',27.1,28.4,23.4,24.3,0,3,'counter');F_(2,'Pulley drying rack',25.6,27.8,17.7,19.3,7.2,0.1,'steel',1);
-// Bath 3 (8 x 6.5 ft, over Shop 1: sunken slab, double waterproofing)
-F_(2,'WC',37.6,39,0.4,1.8,0,1.3,'white');F_(2,'Basin',40.5,42,0.3,1.4,2.6,0.5,'white');F_(2,'Shower glass',42.6,42.65,2.5,6.5,0,6.5,'glass');
-// Bedroom 4 (10.75 x 12.4 ft, road side): queen bed, sliding wardrobe, door to the deck
-bedAt(2,48.5,54,0.6,7.2,'Bed (queen)');F_(2,'Sliding wardrobe',45.45,47.1,0.4,6.8,0,7,'wood',1);F_(2,'Bedside table',47.3,48.3,0.5,1.8,0,1.8,'wood');F_(2,'Bedside table',54.2,55.4,0.5,1.8,0,1.8,'wood');F_(2,'Rug',48.5,54,7.6,10.2,0,0.03,'fabric');
+// Front terrace (open, over Shop 1): planters along the road edge for shade and green, drying lines
+F_(2,'Planter',58.6,59.8,0.5,12,0,1.5,'concrete',1);F_(2,'Drying lines',46,57,3,9,5.5,0.1,'steel',1);
 // Sit-out
 F_(2,'Planter',47.5,58,23,24.2,0,1.5,'concrete');F_(2,'Pulley drying rack',53,59,17,21,7,0.1,'steel',1);
 F_(2,'Chair',47.2,48.8,14.2,15.8,0,1.6,'wood');F_(2,'Chair',51.2,52.8,14.2,15.8,0,1.6,'wood');F_(2,'Side table',49.3,50.7,14.3,15.7,0,2,'wood');
@@ -183,5 +183,4 @@ const SHAFTS=[
 ['Duct A',18.6,20,0,1.4,'Bath 1 + Master bath: soil/waste stack, vent, exhaust'],
 ['Duct B',14.5,15.9,23.1,24.5,'Common bath + Bath 2: soil/waste stack, vent, exhaust'],
 ['Duct K',28.6,30,23.1,24.5,'Kitchen chimney duct, kitchen + laundry waste, AC drains (beside the ground-floor toilet stack)'],
-['Duct C',43.85,45.25,0,1.4,'Bath 3: soil/waste stack, vent, exhaust (boxed through the shop below)'],
 ['Duct E',33,34.4,23.1,24.5,'Electrical riser: meters to floor boards, inverter, solar, CCTV, data']];

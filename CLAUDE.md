@@ -5,8 +5,8 @@ A concept design for the owner's family house in **Jamshedpur, Jharkhand, India*
 interactive 3D website of it (three.js, no build step). The owner is not an architect; the model is
 for thinking through the design and briefing the architect. It is **not** a construction drawing.
 
-- Building: shops + godown on the ground floor, shops + home on the 1st floor, home on the 2nd floor,
-  open terrace on top. A **5-bedroom home** (2 bedrooms on the 1st floor, 3 on the 2nd, every bedroom 12 × 12 ft or close) around a skylit central hall (no open courtyard).
+- Building: shops + godown on the ground floor, shops + home on the 1st floor, home on the 2nd floor (behind the shops only;
+  over the shops is an open front terrace + sit-out), open terrace on top. One living room only (1st floor). A **5-bedroom home** (2 bedrooms on the 1st floor, 3 on the 2nd, every bedroom 12 × 12 ft or close) around a skylit central hall (no open courtyard).
 - Household: a couple and their son; grandparents visit and use Bedroom 1 on the 1st floor (no stairs).
 - Live design brief (Claude Docs): https://claude.ai/artifact/ErsdY67Fp5bZ7CyDLRq9bj
   (private to the owner's Claude account). A copy is in `docs/design-brief.md`.

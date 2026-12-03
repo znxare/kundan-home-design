@@ -3,7 +3,7 @@
 Copy of the live brief (Claude Docs), as of 14 Nov 2026, plus the security changes made after it.
 
 ## Summary
-**Re-planned 2 Dec 2026 on the walls already built** (see the decision log): 1st floor = Bedroom 1 + Bedroom 2 on the back court, two baths, lobby, living + dining hall beside a 10 × 4 ft skylit light-and-air slot, 13 × 7 ft parallel kitchen, foyer. 2nd floor = master + Bedroom 3 with en-suite baths, gallery, study nook, family lounge, laundry + store, Bedroom 4 + Bath 3 + deck, sit-out. Sizes further down this brief that differ are from earlier versions.
+**Re-planned 2 Dec 2026 on the walls already built** (see the decision log): 1st floor = Bedroom 1 + Bedroom 2 on the back court, two baths, lobby, living + dining hall beside a 10 × 4 ft skylit light-and-air slot, 13 × 7 ft parallel kitchen, foyer. 2nd floor = master + Bedroom 3 with en-suite baths, gallery, Bedroom 4 and a small study (no second living room), passage along the light slot, laundry + store, landing; nothing built over the shops except the stair lobby: an open front terrace and the sit-out. Sizes further down this brief that differ are from earlier versions.
 
 The building is about 60 × 24.5 ft. The road side faces north-east and the back faces south-west.
 Neighbours will build on the north-west and south-east walls.

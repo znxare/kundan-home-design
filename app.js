@@ -184,9 +184,9 @@ const GR=0x2b2b2b;
 const vbars=(g,x,z0,z1,y0,y1,sp)=>{for(let z=z0+sp/2;z<z1;z+=sp)box(g,x-0.04,x+0.04,y0,y1,z-0.04,z+0.04,GR);box(g,x-0.06,x+0.06,y0,y0+0.12,z0,z1,GR);box(g,x-0.06,x+0.06,y1-0.12,y1,z0,z1,GR);};
 const xbars=(g,z,x0,x1,y0,y1,sp)=>{for(let x=x0+sp/2;x<x1;x+=sp)box(g,x-0.04,x+0.04,y0,y1,z-0.04,z+0.04,GR);box(g,x0,x1,y1-0.12,y1,z-0.06,z+0.06,GR);};
 const grid=(g,x0,x1,z0,z1,y,sp)=>{for(let x=x0+sp/2;x<x1;x+=sp)box(g,x-0.05,x+0.05,y,y+0.12,z0,z1,GR);for(let z=z0+sp/2;z<z1;z+=sp)box(g,x0,x1,y,y+0.12,z-0.05,z+0.05,GR);};
-vbars(G[2],59.9,0,24.5,21,30.6,0.5);xbars(G[1],STAIR[3]-0.5,STAIR[0]+0.2,STAIR[0]+0.2+(STAIR[1]-STAIR[0]-0.6)/2,10.5,17.5,0.35);
+vbars(G[2],59.9,STAIR[2],24.5,21,30.6,0.5);box(G[2],HX,60,21,24.5,-0.2,0.2,C.wall);box(G[2],59.8,60.2,21,24.5,0,STAIR[2],C.wall);vbars(G[2],HX+0.18,0.2,12.3,21.2,28,0.4);xbars(G[1],STAIR[3]-0.5,STAIR[0]+0.2,STAIR[0]+0.2+(STAIR[1]-STAIR[0]-0.6)/2,10.5,17.5,0.35);
 xbars(G[2],24.5,STAIR[1],60,28,30.6,0.5);
-grid(G[2],STAIR[1],60,STAIR[2],24.5,30.6,1);grid(G[2],56,60,0,STAIR[2],30.6,1);
+grid(G[2],STAIR[1],60,STAIR[2],24.5,30.6,1);
 grid(G[2],WELL[0],WELL[1],WELL[2],WELL[3],31.1,1);
 grid(G[2],0,2.5,0,24.5,31.1,1);
 vbars(G[1],-0.05,0,24.5,17.5,31,0.6);
@@ -399,9 +399,9 @@ box(G[0],HX+1,58,0,7,0.4,2,0xd9d4c8);box(G[1],HX+1,58,10.5,17.5,0.4,2,0xd9d4c8);
 box(G[0],3,20,0,5,1,6,0x9a8a70);box(G[0],3,15,0,4,10,15,0x9a8a70);
 S.add(new T.AmbientLight(0xffffff,0.18));
 const TY=31.5;
-const TSLAB=[[2.5,WELL[0],0,24.5],[WELL[0],WELL[1],0,WELL[2]],[WELL[0],WELL[1],WELL[3],24.5],[WELL[1],HX,0,24.5],[HX,56,0,STAIR[2]],[STAIR[0],STAIR[1],STAIR[3],24.5]];
+const TSLAB=[[2.5,WELL[0],0,24.5],[WELL[0],WELL[1],0,WELL[2]],[WELL[0],WELL[1],WELL[3],24.5],[WELL[1],HX,0,24.5],[STAIR[0],STAIR[1],STAIR[3],24.5]];
 TSLAB.forEach(s=>box(gT,s[0],s[1],TY-0.5,TY,s[2],s[3],C.slab));
-[['x',0,2.5,56],['x',24.5,2.5,STAIR[1]],['z',2.5,0,24.5],['z',STAIR[1],STAIR[2],24.5],['x',STAIR[2],STAIR[1],56],['z',56,0,STAIR[2]]].forEach(p=>{if(p[0]==='x')box(gT,p[2],p[3],TY,TY+3.5,p[1]-0.2,p[1]+0.2,C.wall);else box(gT,p[1]-0.2,p[1]+0.2,TY,TY+3.5,p[2],p[3],C.wall);});
+[['x',0,2.5,HX],['x',24.5,2.5,STAIR[1]],['z',2.5,0,24.5],['z',HX,0,STAIR[2]],['z',STAIR[1],STAIR[3],24.5]].forEach(p=>{if(p[0]==='x')box(gT,p[2],p[3],TY,TY+3.5,p[1]-0.2,p[1]+0.2,C.wall);else box(gT,p[1]-0.2,p[1]+0.2,TY,TY+3.5,p[2],p[3],C.wall);});
 {const [a0,a1,b0,b1]=STAIR;box(gT,a0,a1,TY,TY+8,b0-0.2,b0+0.2,C.wall);box(gT,a0,a0+0.8,TY,TY+8,b1-0.2,b1+0.2,C.wall);box(gT,a0+3.8,a1,TY,TY+8,b1-0.2,b1+0.2,C.wall);box(gT,a0-0.2,a0+0.2,TY,TY+8,b0,b1,C.wall);
 box(gT,a1-0.2,a1+0.2,TY,TY+8,b0,b1,C.glass,0.35);
 box(gT,a0-0.4,a1+0.4,TY+8,TY+8.5,b0-0.4,b1+0.4,C.slab);}
@@ -423,7 +423,7 @@ P(b+7,b+8.5,0.25,0xdfe8ea,0.85);for(let k=1;k<5;k++)P(b+7+k*0.3-0.02,b+7+k*0.3+0
 for(let i=0;i<3;i++){const gr=new T.Group();gr.position.set(18.5+i*4.5,TY+1.4,4.5);gr.rotation.y=-Math.PI/4;const p=new T.Mesh(new T.BoxGeometry(4,0.12,3),M(0x22344e));p.rotation.x=0.4;p.castShadow=true;gr.add(p);gT.add(gr);}
 box(gT,3.5,12.5,TY,TY+1.2,1,2.4,0x9a958c);box(gT,3.5,12.5,TY+1.2,TY+1.8,1,2.4,C.leaf);
 box(gT,4.5,12.5,TY,TY+1.2,22.1,23.5,0x9a958c);box(gT,4.5,12.5,TY+1.2,TY+1.8,22.1,23.5,C.leaf);
-label(labT,'Glass skylight over the light well (vented)',(WELL[0]+WELL[1])/2,TY+6.5,(WELL[2]+WELL[3])/2);label(labT,'Stair head',(STAIR[0]+STAIR[1])/2,TY+10,(STAIR[2]+STAIR[3])/2);label(labT,'Water tank (SW)',6,TY+13,12);label(labT,'Solar water heater',10,TY+4,6);label(labT,'Solar panels',23,TY+5,4.5);label(labT,'Terrace garden',9.5,TY+4,12);label(labT,'Open sit-out',53,25,18.5);label(labT,'Shops + godown',50,5,5);
+label(labT,'Glass skylight over the light well (vented)',(WELL[0]+WELL[1])/2,TY+6.5,(WELL[2]+WELL[3])/2);label(labT,'Stair head',(STAIR[0]+STAIR[1])/2,TY+10,(STAIR[2]+STAIR[3])/2);label(labT,'Water tank (SW)',6,TY+13,12);label(labT,'Solar water heater',10,TY+4,6);label(labT,'Solar panels',23,TY+5,4.5);label(labT,'Terrace garden',9.5,TY+4,12);label(labT,'Open sit-out',53,25,18.5);label(labT,'Open front terrace (over the shops)',49,25,6);label(labT,'Shops + godown',50,5,5);
 
 box(gN,0,60,-0.5,34,-14,-0.35,0xb5b3ac,0.28);box(gN,0,60,-0.5,34,24.85,38,0xb5b3ac,0.28);
 label(labT,'Steel grille under the skylight',(WELL[0]+WELL[1])/2,TY+9,WELL[2]);label(gC,'Road side · NE',68,2,12);label(gC,'Back · SW',-8,2,12);label(gC,'NW neighbour',30,2,-4);label(gC,'SE neighbour',30,2,29);
@@ -431,7 +431,8 @@ label(labT,'Steel grille under the skylight',(WELL[0]+WELL[1])/2,TY+9,WELL[2]);l
 // Breeze from the back (SW) through the bedrooms' back windows and open doors, into the central hall, up the open well and out of the skylight vents
 const paths=[[[-8,14,6],[2.5,14,6],[9,14,8.5],[14.5,14,10.2],[18,14,11],[23,14.5,13],[25,16,13.8],[25,TY+1.8,13.8],[25,TY+1.8,4],[25,TY+9,-2]],
 [[-8,14,19],[2.5,14,19],[9,14,16],[14.5,14,14.4],[18,14,14],[22,14.5,14.5],[27,16,14.5],[27,TY+1.8,14.5],[27,TY+1.8,21],[27,TY+9,27]],
-[[-8,25,6],[2.5,25,6],[9,25,8.5],[14.5,25,10.2],[18,25,11],[22,26,14.5],[22,TY+1.8,14.5],[22,TY+1.8,4],[22,TY+9,-2]]];
+[[-8,25,6],[2.5,25,6],[9,25,8.5],[14.5,25,10.2],[18,25,11],[22,26,14.5],[22,TY+1.8,14.5],[22,TY+1.8,4],[22,TY+9,-2]],
+[[66,26,6],[HX,26,6],[33,26,10],[33,26,14],[29,27,15.5],[29,TY+1.8,15.5],[29,TY+1.8,21],[29,TY+9,27]]];
 const cum=p=>{const c=[0];for(let i=1;i<p.length;i++)c.push(c[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1],p[i][2]-p[i-1][2]));return c;};
 const at=(p,c,u)=>{const d=u*c[c.length-1];let i=1;while(i<c.length-1&&c[i]<d)i++;const t=(d-c[i-1])/((c[i]-c[i-1])||1);return [0,1,2].map(k=>p[i-1][k]+(p[i][k]-p[i-1][k])*t);};
 const pm=new T.MeshBasicMaterial({color:0x2f8ad8,toneMapped:false});const pg=new T.SphereGeometry(0.35,10,8);
@@ -460,7 +461,7 @@ let lvlW=1;const keys={f:0,b:0,l:0,r:0};
 const LVLN=['Ground floor','1st floor','2nd floor','Terrace'];
 const BLK=[[],[],[],[]];
 LV.forEach((l,i)=>l.forEach(r=>{if(r[1]==='void'||r[1]==='air')BLK[i].push([r[2],r[3],r[4],r[5]]);}));
-BLK[3].push(WELL,[-9,2.5,-9,40],[STAIR[1],70,STAIR[2],40],[56,70,-9,STAIR[2]]);
+BLK[3].push(WELL,[-9,2.5,-9,40],[STAIR[1],70,STAIR[2],40],[HX,70,-9,STAIR[2]]);
 function eyeY(l){return (l===3?TY:BASE[l])+5.2;}
 function free(x,z){const L=lvlW,r=0.6;
 if(z<0.4||z>24.1||x<0.4||x>(L===0?78:59.6))return false;
@@ -604,7 +605,7 @@ const rainStops=[
 [WELL[0]-0.6,WELL[1]+0.6,WELL[2]-0.6,WELL[3]+0.6,TY+3.25],// glass skylight keeps the light well dry
 [STAIR[0]-0.4,STAIR[1]+0.4,STAIR[2]-0.4,STAIR[3]+0.4,TY+8.5],// stair head
 [0,2.5,0,24.5,BASE[1]],        // back court: through the roof grid onto the 1st-floor court
-[56,60,0,STAIR[2],BASE[2]],     // road deck: through the grille roof
+[HX,60,0,STAIR[2],BASE[2]],     // road deck: through the grille roof
 [STAIR[1],60,STAIR[2],24.5,BASE[2]],  // sit-out: through the pergola grille
 [0,60,0,24.5,TY]];           // everything else: the terrace
 function rainFloor(x,z){
@@ -624,13 +625,13 @@ rainStep(0);
 // Wet, open-to-rain surfaces and the rainwater downpipes (shown only while it rains)
 const gWet=new T.Group();gRain.add(gWet);
 box(gWet,0.05,2.45,BASE[1]+0.02,BASE[1]+0.07,0.05,24.45,0x6f8aa3,0.45);
-box(gWet,56.05,59.95,BASE[2]+0.02,BASE[2]+0.07,0.05,STAIR[2]-0.05,0x6f8aa3,0.45);
+box(gWet,HX+0.05,59.95,BASE[2]+0.02,BASE[2]+0.07,0.05,STAIR[2]-0.05,0x6f8aa3,0.45);
 box(gWet,STAIR[1]+0.05,59.95,BASE[2]+0.02,BASE[2]+0.07,STAIR[2]+0.05,24.45,0x6f8aa3,0.45);
 TSLAB.forEach(r=>box(gWet,r[0]+0.05,r[1]-0.05,TY+0.02,TY+0.07,r[2]+0.05,r[3]-0.05,0x6f8aa3,0.4));
 [[12,-0.45],[40,-0.45],[12,24.95],[40,24.95]].forEach(p=>box(gWet,p[0]-0.2,p[0]+0.2,0,TY+0.3,p[1]-0.2,p[1]+0.2,0x3f6f9a));
 label(gWet,'Rainwater downpipe',40,TY-4,-1.5,0.8);label(gWet,'Back court gets wet: slope + drain',1.25,BASE[1]+3,12,0.8);
 label(gWet,'Light well stays dry under the glass skylight',(WELL[0]+WELL[1])/2,TY+5,(WELL[2]+WELL[3])/2,0.8);
-const rainHint='Monsoon rain, blowing in from the south-west. The glass skylight keeps the light well and dining hall dry (keep the louvre gap above it narrow, or slanting rain gets in). Rain falls through the steel grids onto the back court, the road deck and the sit-out: give those floors a slight slope, a floor drain and a raised door threshold. The terrace drains through downpipes on the neighbour-wall sides into the rainwater recharge pit.';
+const rainHint='Monsoon rain, blowing in from the south-west. The glass skylight keeps the light well and dining hall dry (keep the louvre gap above it narrow, or slanting rain gets in). Rain falls through the steel grids onto the back court, the open front terrace and the sit-out: give those floors a slight slope, a floor drain and a raised door threshold. The terrace drains through downpipes on the neighbour-wall sides into the rainwater recharge pit.';
 document.getElementById('cRain').addEventListener('change',e=>{raining=e.target.checked;S.fog=raining?new T.Fog(0x9aa3ab,90,320):null;sunUpdate();});
 
 // ---------- Wall editor: tap a wall to delete it or change its height; add new walls ----------
